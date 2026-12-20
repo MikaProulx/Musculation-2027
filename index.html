@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b25"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Trail Force 2027">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Trail Force 2027</title>
+<style>
+:root{--bg:#f2f5f2;--card:#fff;--ink:#1d2924;--muted:#68766e;--green:#1f5945;--line:#dce4dd;--pale:#e3f0e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:85px}
+header{background:#172b25;color:#fff;padding:20px 18px 17px;position:sticky;top:0;z-index:4}header small{opacity:.72}h1{font-size:24px;margin:5px 0}main{max-width:780px;margin:auto;padding:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:8}
+nav button{flex:1;background:none;color:var(--muted);border:0;font-size:11px;padding:7px 1px}nav button.active{color:var(--green);font-weight:800}
+h2{font-size:21px;margin:7px 0 12px}h3{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0}
+.muted{color:var(--muted);font-size:13px}.pill{background:var(--pale);color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
+button,.btn{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 13px;font-weight:700;font-size:14px;cursor:pointer}
+button.alt{background:#edf2ee;color:var(--green)}button.red{background:#f8e8e6;color:#913e32}
+select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);width:100%;min-width:0}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{background:#f4f8f4;border-radius:12px;padding:11px}.metric b{font-size:20px;display:block}
+.progress{height:8px;border-radius:10px;background:#e6ece7;overflow:hidden}.progress span{display:block;height:100%;background:#438b68}
+.notice{background:#fff8e8;border:1px solid #efdfb7;border-radius:11px;padding:11px;font-size:13px}
+.exrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:9px 0;padding-top:9px;border-top:1px solid var(--line)}
+a{color:var(--green);font-weight:700}.wk{padding:10px 0;border-top:1px solid var(--line)}.wk:first-child{border-top:0}
+.small{font-size:12px}.check{display:flex;align-items:center;gap:6px}.check input{width:auto}
+@media(min-width:600px){main{padding:22px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header><small>CARNET D’ENTRAÎNEMENT • SAISON 2027</small><h1>Trail Force 2027</h1><div style="font-size:13px;color:#d4e1d9">50 km sur 3 jours • 80 km / 2 100 m D+</div></header>
+<main id="app"></main>
+<nav><button data-tab="home" class="active">⌂<br>Accueil</button><button data-tab="week">▦<br>Semaines</button><button data-tab="log">＋<br>Enregistrer</button><button data-tab="tests">◉<br>Tests</button><button data-tab="data">⚙<br>Données</button></nav>
+<script>
+const phases=[
+{n:"Phase 1 — Force générale",weeks:"S1 à S10",dates:"21 décembre 2026 au 28 février 2027",goal:"Tendons, technique et base de force",detail:"Full body, 3 à 4 séries de 6 à 8 répétitions. Semaines allégées S4 et S8.",rpe:"7 — environ 3 répétitions en réserve."},
+{n:"Phase 2 — Force maximale et puissance",weeks:"S11 à S18",dates:"1 mars au 25 avril 2027",goal:"Charges lourdes et puissance",detail:"Force lourde (4 à 6 répétitions), haut du corps complet et séance C de pliométrie (30 min). Semaines allégées S14 et S18.",rpe:"8 — environ 2 répétitions en réserve; RPE 9 exceptionnel sur les dernières séries."},
+{n:"Phase 3 — Maintien et affûtage du 50 km",weeks:"S19 à S25",dates:"26 avril au 13 juin 2027",goal:"Maintenir la force sans accumuler de fatigue",detail:"Volume réduit, charges maintenues, travail excentrique. Affûtage S25; dernière séance lourde en S24.",rpe:"7 — contrôlé; réduire le volume à l'approche de la course."},
+{n:"Semaine de course — 50 km sur 3 jours",weeks:"S26",dates:"14 au 20 juin 2027",goal:"Course sur trois jours",detail:"Une seule séance d’activation courte et légère. Priorité au sommeil, à l’hydratation et à la nutrition.",rpe:"4 à 5 — très léger."},
+{n:"Récupération et reprise",weeks:"S27 à S28",dates:"21 juin au 4 juillet 2027",goal:"Récupérer puis reprendre progressivement",detail:"Séances très légères, puis reprise à 2 séries selon la récupération.",rpe:"5 à 6 — facile, aucune douleur persistante."},
+{n:"Phase 4 — Spécifique ultra",weeks:"S29 à S37",dates:"5 juillet au 5 septembre 2027",goal:"Force-endurance et tolérance excentrique",detail:"Tempo lent, step-down, farmer walk, 2 séries lourdes d'entretien et pliométrie légère optionnelle. Semaines allégées S32 et S37.",rpe:"7 — soutenu mais contrôlé."},
+{n:"Affûtage du 80 km",weeks:"S38",dates:"6 au 12 septembre 2027",goal:"Arriver frais à la course",detail:"Deux séances légères de 2 séries, aucune nouveauté.",rpe:"5 à 6 — facile."},
+{n:"Semaine de course — 80 km",weeks:"S39",dates:"13 au 19 septembre 2027",goal:"Course objectif",detail:"Activation courte au plus tard à J-4. Priorité au sommeil, à la nutrition et à la fraîcheur.",rpe:"4 à 5 — activation seulement."}
+];
+const schedule=[
+[1,10,0],[11,18,1],[19,25,2],[26,26,3],[27,28,4],[29,37,5],[38,38,6],[39,39,7]
+];
+const weeks=[
+["21–27 déc. 2026","Apprentissage technique"],["28 déc. – 3 janv.","Technique et régularité"],["4–10 janv.","Technique et régularité"],["11–17 janv.","Allégée"],["18–24 janv.","Progression graduelle"],["25–31 janv.","Progression graduelle"],["1–7 févr.","Progression graduelle"],["8–14 févr.","Allégée"],["15–21 févr.","Consolider la technique"],["22–28 févr.","Transition vers force maximale"],
+["1–7 mars","Début force maximale"],["8–14 mars","Force maximale"],["15–21 mars","Force maximale"],["22–28 mars","Allégée"],["29 mars – 4 avr.","Force maximale"],["5–11 avr.","Force maximale"],["12–18 avr.","Force maximale"],["19–25 avr.","Allégée"],
+["26 avr. – 2 mai","Maintien"],["3–9 mai","Maintien"],["10–16 mai","Maintien"],["17–23 mai","Maintien"],["24–30 mai","Maintien"],["31 mai – 6 juin","Dernière semaine lourde"],["7–13 juin","Affûtage du 50 km"],
+["14–20 juin","Course 50 km sur 3 jours"],["21–27 juin","Récupération"],["28 juin – 4 juill.","Reprise progressive"],
+["5–11 juill.","Spécifique ultra"],["12–18 juill.","Force-endurance"],["19–25 juill.","Force-endurance"],["26 juill. – 1 août","Allégée"],["2–8 août","Spécifique ultra"],["9–15 août","Force-endurance"],["16–22 août","Force-endurance"],["23–29 août","Spécifique ultra"],["30 août – 5 sept.","Allégée"],
+["6–12 sept.","Affûtage du 80 km"],["13–19 sept.","Course 80 km"]
+];
+let db=JSON.parse(localStorage.getItem("tf27")||'{"logs":[],"weeks":{},"tests":{},"selected":1}');
+let tab="home";
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem("tf27",JSON.stringify(db))}
+function phaseFor(w){return schedule.find(x=>w>=x[0]&&w<=x[1])[2]}
+function phase(w){return phases[phaseFor(w)]}
+function weekCard(w){let p=phase(w),d=db.weeks[w]||{};return `<div class="wk"><div class="row between"><b>Semaine ${w}</b><span class="pill">${esc(weeks[w-1][1])}</span></div><div class="muted">${weeks[w-1][0]} • ${p.n}</div><div class="row" style="margin-top:7px"><span class="small">Km : ${d.km||"—"}</span><span class="small">D+ : ${d.dplus||"—"} m</span><span class="small">Séances : ${(d.a?1:0)+(d.b?1:0)+(d.c?1:0)}</span><button class="alt small" onclick="selectWeek(${w})">Ouvrir</button></div></div>`}
+function render(){
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+let root=$("#app"),w=+db.selected||1,p=phase(w),d=db.weeks[w]||{};
+if(tab==="home"){let done=Object.values(db.weeks).filter(x=>x.a||x.b).length;root.innerHTML=`<div class="card"><div class="row between"><span class="pill">SEMAINE ${w} / 39</span><span class="muted">${weeks[w-1][0]}</span></div><h2>${p.n}</h2><b>${p.goal}</b><p class="muted">${p.detail}</p><div class="progress"><span style="width:${w/39*100}%"></span></div><label>Choisir la semaine actuelle</label><select id="homeweek">${weeks.map((x,i)=>`<option value="${i+1}" ${w===i+1?"selected":""}>S${i+1} — ${x[0]}</option>`).join("")}</select></div>
+<div class="grid"><div class="metric"><b>${done}</b><span class="muted">Semaines avec séance</span></div><div class="metric"><b>${db.logs.length}</b><span class="muted">Séances enregistrées</span></div><div class="metric"><b>${d.km||"—"}</b><span class="muted">Km cette semaine</span></div><div class="metric"><b>${d.dplus||"—"}</b><span class="muted">D+ (m)</span></div></div>
+<div class="card"><h3>Programme original</h3><p class="muted">Consulte les fiches hebdomadaires, les tableaux de séries, les photos des exercices et les consignes exactes du carnet PDF.</p><a href="Carnet_de_force_Trail_2027.pdf" target="_blank">Ouvrir le carnet PDF complet ↗</a></div>
+<div class="card"><h3>À retenir cette semaine</h3><p class="muted">Intensité cible : ${p.rpe}</p><p class="muted">Ne place pas de séance lourde pour les jambes la veille d'une sortie longue ou d'une séance de qualité. Si force et zone 2 le même jour, fais la course d'abord ou sépare les séances de 6 h.</p><div class="row"><button onclick="newLog('A')">Séance A</button><button class="alt" onclick="newLog('B')">Séance B</button>${phaseFor(w)===1?'<button class="alt" onclick="newLog(\'C\')">Séance C / Plyo</button>':""}</div></div>`;$("#homeweek").onchange=e=>{db.selected=+e.target.value;save();render()}}
+if(tab==="week"){root.innerHTML=`<h2>Calendrier des 39 semaines</h2><p class="muted">Sélectionne une semaine pour consulter sa phase, ses objectifs et tes données enregistrées.</p><div class="card">${weeks.map((x,i)=>weekCard(i+1)).join("")}</div>`}
+if(tab==="log"){root.innerHTML=logView()}
+if(tab==="tests"){root.innerHTML=testsView()}
+if(tab==="data"){root.innerHTML=`<h2>Données et sauvegarde</h2><div class="card"><h3>Exporter mes données</h3><p class="muted">Télécharge tes séances, ton suivi hebdomadaire et tes tests dans un fichier JSON.</p><button onclick="exportDB()">Exporter la sauvegarde</button></div><div class="card"><h3>Importer une sauvegarde</h3><input id="file" type="file" accept="application/json"><button class="alt" onclick="importDB()">Importer</button></div><div class="card"><h3>Réinitialiser</h3><button class="red" onclick="clearDB()">Effacer toutes les données</button></div><div class="notice">Les données restent dans le stockage local de ce navigateur et de cet appareil. Exporte régulièrement une sauvegarde pour éviter de les perdre ou les transférer vers un autre téléphone.</div>`}
+}
+function selectWeek(w){db.selected=w;save();tab="home";render()}
+function newLog(type){tab="log";window.currentType=type;render()}
+function logView(){
+let w=+db.selected||1,type=window.currentType||"A", p=phase(w), existing=db.logs.find(x=>x.week===w&&x.type===type), ex=existing?.exercises||"";
+return `<h2>Enregistrer une séance</h2><div class="card"><div class="grid"><div><label>Semaine</label><select id="logweek">${weeks.map((x,i)=>`<option value="${i+1}" ${w===i+1?"selected":""}>S${i+1}</option>`).join("")}</select></div><div><label>Type de séance</label><select id="logtype">${["A","B","C","Activation"].map(x=>`<option ${type===x?"selected":""}>${x}</option>`).join("")}</select></div></div><p class="muted">${p.n} • Intensité : ${p.rpe}</p><label>Date</label><input id="logdate" type="date" value="${existing?.date||new Date().toISOString().slice(0,10)}"><label>Exercices et résultats (copie les exercices de ta fiche PDF; note les charges série par série)</label><textarea id="exercises" style="min-height:150px" placeholder="Ex. Squat — 3 × 8&#10;Série 1 : 60 kg × 8&#10;Série 2 : 60 kg × 8&#10;Série 3 : 60 kg × 8">${esc(ex)}</textarea><div class="grid"><div><label>RPE global</label><input id="rpe" type="number" min="1" max="10" value="${existing?.rpe||""}"></div><div><label>Sommeil (h)</label><input id="sleep" type="number" step=".25" value="${existing?.sleep||""}"></div><div><label>Fraîcheur jambes (1–5)</label><input id="fresh" type="number" min="1" max="5" value="${existing?.fresh||""}"></div><div><label>Cheville (0–10)</label><input id="ankle" type="number" min="0" max="10" value="${existing?.ankle||""}"></div></div><label>Notes / ressenti</label><textarea id="notes">${esc(existing?.notes||"")}</textarea><button onclick="saveLog()">Enregistrer la séance</button></div>
+<div class="card"><h3>Bloc cheville du carnet</h3><p class="muted">10 minutes, 3 à 4 fois par semaine, selon tolérance et consignes du document.</p><div class="small">Équilibre unipodal • mollets genou tendu et fléchi • inversion/éversion élastique • dorsiflexion • marche sur les bords du pied • équilibre avec perturbation. Pogo uniquement en phase 2 selon le carnet.</div></div>`;
+}
+function saveLog(){let w=+$("#logweek").value,t=$("#logtype").value;db.selected=w;let obj={week:w,type:t,date:$("#logdate").value,exercises:$("#exercises").value,rpe:$("#rpe").value,sleep:$("#sleep").value,fresh:$("#fresh").value,ankle:$("#ankle").value,notes:$("#notes").value};let i=db.logs.findIndex(x=>x.week===w&&x.type===t&&x.date===obj.date);if(i>=0)db.logs[i]=obj;else db.logs.push(obj);let q=db.weeks[w]||{};q[t.toLowerCase()]=true;db.weeks[w]=q;save();alert("Séance enregistrée.");render()}
+function testsView(){let labels=["Squat — charge pour 5 répétitions (kg)","Soulevé de terre roumain — 8 répétitions (kg)","Tractions — maximum de répétitions","Équilibre yeux fermés — gauche (s)","Équilibre yeux fermés — droite (s)","Mollets une jambe — gauche (rép.)","Mollets une jambe — droite (rép.)","Step-up 10 reps — charge gauche/droite (kg)","Planche (s)","Planche latérale — gauche/droite (s)","Saut vertical sans élan (cm)","Poids de corps (kg)"],keys=["squat","rdl","pull","balL","balR","calfL","calfR","step","plank","side","jump","weight"],t=db.tests;
+return `<h2>Tests de progression</h2><p class="muted">À refaire dans des conditions comparables : repos et échauffement similaires. Ne cherche pas un record absolu; RPE 8 maximum.</p><div class="card"><div class="grid"><div><label>Point de mesure</label><select id="testpoint">${["S1 — décembre","S11 — mars","S19 — avril","S29 — juillet","S38 — septembre"].map(x=>`<option>${x}</option>`).join("")}</select></div></div>${labels.map((x,i)=>`<label>${x}</label><input id="${keys[i]}" value="${esc(t["S1 — décembre"]?.[keys[i]]||"")}" placeholder="Résultat">`).join("")}<button onclick="saveTests()">Enregistrer les tests</button></div><div class="card"><h3>Historique des tests</h3>${Object.entries(t).map(([k,v])=>`<b>${k}</b><p class="muted">${Object.entries(v).map(([a,b])=>a+": "+b).join(" • ")}</p>`).join("")||'<p class="muted">Aucun test enregistré.</p>'}</div>`}
+function saveTests(){let k=$("#testpoint").value,o={};["squat","rdl","pull","balL","balR","calfL","calfR","step","plank","side","jump","weight"].forEach(id=>o[id]=$("#"+id).value);db.tests[k]=o;save();render()}
+function exportDB(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.href=u;a.download="trail-force-2027-sauvegarde.json";a.click();URL.revokeObjectURL(u)}
+function importDB(){let f=$("#file").files[0];if(!f)return alert("Sélectionne un fichier.");let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.logs||!x.weeks)throw 0;db=x;save();render();alert("Sauvegarde importée.")}catch(e){alert("Fichier invalide.")}};r.readAsText(f)}
+function clearDB(){if(confirm("Effacer toutes les données enregistrées?")){db={logs:[],weeks:{},tests:{},selected:1};save();render()}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});render();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></main></body></html>

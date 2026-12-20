@@ -1,0 +1,21 @@
+TRAIL FORCE 2027 — APPLICATION IPHONE
+
+Le dossier contient l'application web progressive et le carnet PDF original.
+Le PDF complet est intégré et accessible depuis l'accueil de l'application.
+
+MISE EN LIGNE / INSTALLATION
+1. Décompresser ce ZIP.
+2. Héberger TOUS les fichiers du dossier sur un hébergement HTTPS (Netlify ou GitHub Pages).
+3. Ouvrir l'adresse publiée dans Safari sur l'iPhone.
+4. Partager > Sur l'écran d'accueil > Ajouter.
+
+FONCTIONS
+- Calendrier des 39 semaines, phases et semaines de course/récupération.
+- Accès au carnet PDF original pour consulter les séances exactes, photos et consignes.
+- Journal de séances A, B, C et activation avec exercices, charges, RPE, sommeil, fraîcheur et cheville.
+- Suivi hebdomadaire, tests de progression et sauvegarde JSON.
+- Fonctionnement hors ligne après premier chargement (selon le cache du navigateur).
+
+IMPORTANT
+Les données sont enregistrées localement sur l'appareil. Exporter régulièrement une sauvegarde.
+Les dates des courses dans le carnet sont des hypothèses : 50 km du 18 au 20 juin et 80 km le 18 septembre 2027. Adapter les semaines si les dates réelles diffèrent.
